@@ -1,0 +1,4 @@
+This is a sample text file.
+It has multiple lines.
+Use this to test the selection functionality.
+The quick brown fox jumps over the lazy dog.
