@@ -1,0 +1,11 @@
+name: CI
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install deps
+        run: npm install mocha chai
+      - name: Run tests
+        run: npx mocha TockGame/tests/**/*.js
