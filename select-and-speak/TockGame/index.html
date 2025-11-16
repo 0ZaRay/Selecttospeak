@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Tock 6</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <div id="game-container">
+    <header>
+      <h1 data-i18n="title">Tock 6</h1>
+      <button id="theme-toggle" aria-label="Toggle theme">🌓</button>
+    </header>
+    <div id="game-board" aria-label="Tock board" role="application"></div>
+    <div id="player-area">
+      <div class="player-hand" id="hand" aria-label="Player hand"></div>
+    </div>
+    <div id="game-info">
+      <p data-i18n="current_player">Current Player:</p>
+      <span id="current-player-display"></span>
+      <div id="discard-pile-container">
+        <p data-i18n="discard">Discard Pile</p>
+        <div id="discard-pile" aria-live="polite"></div>
+      </div>
+      <div id="move-options" aria-live="polite"></div>
+      <div id="controls">
+        <label data-i18n="players">Seats:
+          <select id="player-count" aria-label="Seat count">
+            <option>2</option>
+            <option>3</option>
+            <option selected>4</option>
+            <option>5</option>
+            <option>6</option>
+          </select>
+        </label>
+        <label data-i18n="humans">Humans:
+          <select id="human-count" aria-label="Human seats">
+            <option>0</option>
+            <option selected>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+            <option>6</option>
+          </select>
+        </label>
+        <label data-i18n="packs">Packs:
+          <select id="deck-packs" aria-label="Deck packs">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+          </select>
+        </label>
+        <label data-i18n="ai_level">AI:
+          <select id="ai-level" aria-label="AI difficulty">
+            <option>easy</option>
+            <option selected>normal</option>
+            <option>hard</option>
+          </select>
+        </label>
+        <button id="new-game-button" data-i18n="new_game">New Game</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

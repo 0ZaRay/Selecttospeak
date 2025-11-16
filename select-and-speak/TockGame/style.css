@@ -1,0 +1,285 @@
+:root {
+  --bg: #f0e6d2;
+  --fg: #111;
+  --board: #f0e6d2;
+  --card-bg: #fff;
+  --accent: #8b4513;
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+body[data-theme='dark'] {
+  --bg: #222;
+  --fg: #f9f9f9;
+  --board: #333;
+  --card-bg: #1f1f1f;
+  --accent: #d4a15a;
+  --shadow: rgba(0, 0, 0, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+}
+
+#game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  width: min(640px, 100%);
+}
+
+header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+#theme-toggle {
+  font-size: 1.4rem;
+  padding: 6px 12px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  background: var(--card-bg);
+  cursor: pointer;
+}
+
+#game-board {
+  width: 92vw;
+  height: 92vw;
+  max-width: 560px;
+  max-height: 560px;
+  background: var(--board);
+  border-radius: 50%;
+  border: 10px solid var(--accent);
+  position: relative;
+  box-shadow: 0 6px 18px var(--shadow);
+}
+
+#player-area {
+  width: 100%;
+}
+
+#hand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.card {
+  width: 64px;
+  height: 96px;
+  border-radius: 8px;
+  border: 2px solid var(--accent);
+  background: var(--card-bg);
+  color: var(--fg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s, border 0.2s;
+}
+
+.card.selected {
+  transform: translateY(-10px);
+  border-color: #f1c40f;
+}
+
+.card.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  gap: 4px;
+}
+
+select,
+button {
+  font-size: 1rem;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: var(--card-bg);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+button {
+  font-weight: 600;
+}
+
+#discard-pile {
+  min-height: 32px;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+#move-options {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0;
+  width: 100%;
+}
+
+#move-options button {
+  width: 100%;
+  justify-content: space-between;
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+#discard-pile .card {
+  width: 40px;
+  height: 60px;
+  font-size: 0.9rem;
+  box-shadow: none;
+  border-width: 1px;
+}
+
+.space {
+  width: 9%;
+  height: 9%;
+  border: 2px solid rgba(0, 0, 0, 0.35);
+  border-radius: 50%;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(2px);
+}
+
+.start-space {
+  border-color: #e67e22;
+}
+
+.home-space {
+  background: rgba(255, 215, 0, 0.55);
+  border-color: #b8860b;
+}
+
+.valid-move {
+  outline: 3px solid #2ecc71;
+  cursor: pointer;
+}
+
+.start-area {
+  position: absolute;
+  width: 16%;
+  height: 16%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 2px dashed rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.home-track {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.home-track .space {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  max-width: 36px;
+  max-height: 36px;
+}
+
+.marble {
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.marble.red {
+  background: #c0392b;
+}
+
+.marble.blue {
+  background: #2980b9;
+}
+
+.marble.green {
+  background: #27ae60;
+}
+
+.marble.yellow {
+  background: #f1c40f;
+}
+
+.marble.black {
+  background: #2c3e50;
+}
+
+.marble.white {
+  background: #ecf0f1;
+  border: 1px solid #7f8c8d;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  #controls {
+    gap: 8px;
+  }
+
+  .card {
+    width: 56px;
+    height: 84px;
+    font-size: 1.1rem;
+  }
+
+  .home-track .space {
+    width: 28px;
+    height: 28px;
+  }
+}
